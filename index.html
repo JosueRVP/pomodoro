@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomodoro + Tareas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <h1>🍅 Pomodoro + Tareas</h1>
+
+    <section class="timer-section">
+      <div class="mode-buttons">
+        <button class="mode-btn active" data-mode="pomodoro" data-minutes="25">Enfoque (25m)</button>
+        <button class="mode-btn" data-mode="short" data-minutes="5">Descanso corto (5m)</button>
+        <button class="mode-btn" data-mode="long" data-minutes="15">Descanso largo (15m)</button>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+
+      <div class="timer-controls">
+        <button id="startBtn">Iniciar</button>
+        <button id="pauseBtn" disabled>Pausar</button>
+        <button id="resetBtn">Reiniciar</button>
+      </div>
+
+      <p class="sessions-info">Sesiones completadas hoy: <span id="sessionCount">0</span></p>
+    </section>
+
+    <section class="tasks-section">
+      <h2>Tareas</h2>
+      <form id="taskForm">
+        <input type="text" id="taskInput" placeholder="Añadir una tarea..." autocomplete="off">
+        <button type="submit">Añadir</button>
+      </form>
+      <ul id="taskList"></ul>
+    </section>
+  </div>
+
+  <audio id="alarmSound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
